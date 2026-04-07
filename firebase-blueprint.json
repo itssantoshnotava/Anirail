@@ -1,0 +1,27 @@
+{
+  "entities": {
+    "IdMapping": {
+      "title": "ID Mapping",
+      "description": "Maps AniList ID to Consumet ID",
+      "type": "object",
+      "properties": {
+        "consumetId": {
+          "type": "string",
+          "description": "The ID used in Consumet API"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the mapping was last updated"
+        }
+      },
+      "required": ["consumetId", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/id_mappings/{anilistId}": {
+      "schema": "IdMapping",
+      "description": "Collection of ID mappings for anime"
+    }
+  }
+}
